@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeFi Security Data Dashboard 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .chart-container { background: #1e293b; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-6xl mx-auto">
+        <header class="mb-10 text-center">
+            <h1 class="text-3xl font-bold text-blue-400">DeFi Security Analytics Dashboard</h1>
+            <p class="text-slate-400 mt-2">Visualizing the 2025-2026 Threat Landscape</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Chart 1: Anatomy of Layers -->
+            <div class="chart-container">
+                <h2 class="text-xl font-semibold mb-4 text-blue-300">The DeFi Security Stack</h2>
+                <p class="text-sm text-slate-400 mb-6">Distribution of focus for security audits vs. actual exploits.</p>
+                <canvas id="layersChart"></canvas>
+            </div>
+
+            <!-- Chart 2: Threat Landscape Statistics -->
+            <div class="chart-container">
+                <h2 class="text-xl font-semibold mb-4 text-red-400">Attack Vectors (H1 2025)</h2>
+                <p class="text-sm text-slate-400 mb-6">Percentage of total capital lost ($3.35B Total).</p>
+                <canvas id="threatsChart"></canvas>
+            </div>
+
+            <!-- Chart 3: AI Threat Growth -->
+            <div class="chart-container">
+                <h2 class="text-xl font-semibold mb-4 text-purple-400">Agentic AI Exploit Projection</h2>
+                <p class="text-sm text-slate-400 mb-6">Growth of automated "Exploit Chaining" vs. Manual Hacks.</p>
+                <canvas id="aiGrowthChart"></canvas>
+            </div>
+
+            <!-- Data Card -->
+            <div class="chart-container flex flex-col justify-center items-center text-center">
+                <h2 class="text-xl font-semibold mb-2 text-yellow-400">The "Machine-Unauditable" Gap</h2>
+                <div class="text-5xl font-bold my-4">34.3%</div>
+                <p class="text-slate-400">of exploits in 2025 were "Economic Logic" errors invisible to standard automated auditors (Zhang et al. 2025).</p>
+                <div class="mt-6 p-4 bg-slate-800 rounded-lg w-full text-left">
+                    <p class="text-xs font-mono text-blue-400 italic">"Security is no longer a wall, it is a multi-dimensional adaptive process."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chart 1: DeFi Layers (Radar)
+        new Chart(document.getElementById('layersChart'), {
+            type: 'radar',
+            data: {
+                labels: ['Settlement', 'Protocol', 'Oracle', 'Application'],
+                datasets: [{
+                    label: 'Vulnerability Concentration (%)',
+                    data: [15, 29.4, 34.3, 21.3],
+                    fill: true,
+                    backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                    borderColor: 'rgb(59, 130, 246)',
+                    pointBackgroundColor: 'rgb(59, 130, 246)',
+                }]
+            },
+            options: {
+                scales: {
+                    r: {
+                        grid: { color: '#334155' },
+                        angleLines: { color: '#334155' },
+                        pointLabels: { color: '#94a3b8' }
+                    }
+                }
+            }
+        });
+
+        // Chart 2: Threat Statistics (Doughnut)
+        new Chart(document.getElementById('threatsChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Wallet Compromise', 'Phishing', 'Smart Contract Logic'],
+                datasets: [{
+                    data: [69.0, 16.6, 14.4],
+                    backgroundColor: ['#f43f5e', '#fbbf24', '#3b82f6'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: '#f8fafc' } }
+                }
+            }
+        });
+
+        // Chart 3: AI Growth (Line)
+        new Chart(document.getElementById('aiGrowthChart'), {
+            type: 'line',
+            data: {
+                labels: ['2023', '2024', '2025', '2026 (Proj)'],
+                datasets: [
+                    {
+                        label: 'Manual Exploits',
+                        data: [80, 70, 45, 20],
+                        borderColor: '#94a3b8',
+                        tension: 0.3
+                    },
+                    {
+                        label: 'AI-Agentic Attacks',
+                        data: [5, 15, 40, 85],
+                        borderColor: '#a855f7',
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                scales: {
+                    y: { grid: { color: '#334155' }, ticks: { color: '#94a3b8' } },
+                    x: { grid: { color: '#334155' }, ticks: { color: '#94a3b8' } }
+                },
+                plugins: {
+                    legend: { labels: { color: '#f8fafc' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
